@@ -71,6 +71,23 @@ body{font-family:'EB Garamond','Georgia',serif;background:var(--cream);color:var
 .fp-inner{position:relative;max-width:100%;max-height:100%;display:flex}
 .apt-fp-img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;cursor:zoom-in}
 .fp-zoom-hint{font-size:.62rem;color:var(--stone);text-align:right;padding:4px 9px;background:var(--warm);border-bottom:1px solid var(--border);letter-spacing:.04em}
+  /* APARTMENT SPECS DROPDOWN */
+  .apt-specs{border-top:1px solid var(--border);background:#fffdf9;border-radius:0 0 13px 13px}
+  .apt-specs>summary{list-style:none;cursor:pointer;padding:7px 12px;font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;justify-content:space-between;user-select:none;font-weight:600}
+  .apt-specs>summary::-webkit-details-marker{display:none}
+  .apt-specs>summary:hover{background:var(--warm);color:var(--terra-dark)}
+  .apt-specs>summary .sp-chev{font-size:.7rem;transition:transform .18s;line-height:1}
+  .apt-specs[open]>summary .sp-chev{transform:rotate(90deg)}
+  .apt-specs[open]>summary{border-bottom:1px solid var(--border)}
+  .sp-body{padding:10px 12px 12px}
+  .sp-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .sp-stat{background:var(--warm);border:1px solid var(--border);border-radius:9px;padding:4px 9px;font-size:.66rem;color:var(--dark);white-space:nowrap}
+  .sp-stat b{font-weight:600;letter-spacing:.02em}
+  .sp-stat .sp-sub{color:var(--stone);font-size:.6rem}
+  .sp-blurb{font-size:.68rem;line-height:1.45;color:var(--mid);margin-bottom:8px}
+  .sp-list{margin:0;padding-left:15px;font-size:.68rem;line-height:1.55;color:var(--dark)}
+  .sp-list li{margin-bottom:1px}
+  .sp-note{margin-top:8px;font-size:.61rem;line-height:1.4;color:var(--stone);font-style:italic}
 
 /* BEDROOM OVERLAYS ON FLOOR PLAN */
 .bed-overlay{position:absolute;transform:translate(-50%,-50%);z-index:10;text-align:center;pointer-events:all}
@@ -530,6 +547,51 @@ const APTS = [
 ];
 
 // ═══════════════════════════════════════════════════════════
+//  APARTMENT SPECS  (from Le Stonghe Accommodation Overview)
+//  Areas converted from m2 at 10.7639 sq ft per m2.
+// ═══════════════════════════════════════════════════════════
+const APT_SPECS = {
+  amore: {sqm:90, sqft:969, guests:2, baths:1, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Situated at the quiet front of the Palazzo, with privacy and breathtaking views of the valley.',
+    features:['Air conditioning','Spacious living room','Large luxury kitchen','Very large bedroom','Luxury bathroom with bath']},
+  ridolfi: {sqm:125, sqft:1345, guests:6, baths:2, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Named for Count Palatine Piero Ridolfi, husband of Contessina de\u2019 Medici, whose family often stayed at the Palazzo.',
+    features:['Spacious living room','Modern kitchen','Three large bedrooms','Two modern bathrooms']},
+  raffaello: {sqm:125, sqft:1345, guests:6, baths:2, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Named for Raphael, born in Urbino, twenty kilometres from Le Stonghe.',
+    features:['Living room','Modern kitchen','Three large bedrooms','Bedrooms 2 and 3 are next door, not internally connected','Two modern bathrooms']},
+  montefeltro: {sqm:90, sqft:969, guests:4, baths:2, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Named for Federico da Montefeltro, Duke of Urbino and a great promoter of Renaissance art.',
+    features:['Living room','Modern kitchen','Two large bedrooms','Two modern bathrooms']},
+  contessina: {sqm:90, sqft:969, guests:4, baths:2, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Named for Contessina de\u2019 Medici, wife of Piero Ridolfi.',
+    features:['Living room','Modern kitchen','Two large bedrooms','Two modern bathrooms']},
+  michelangelo: {sqm:30, sqft:323, guests:2, baths:1, sofabed:'No sofa bed',
+    blurb:'A 2-person room \u2014 the smallest of the Palazzo lodgings. Named for Michelangelo Buonarroti.',
+    features:['Large bedroom','Modern bathroom']},
+  leox: {sqm:50, sqft:538, guests:2, baths:1, sofabed:'Optional sofa bed for 2 children',
+    blurb:'Named for Pope Leo X, brother of Contessina de\u2019 Medici and patron of Raphael and Michelangelo.',
+    features:['Wheelchair and disabled friendly','Living room','Modern kitchen','Large bedroom','Modern bathroom']},
+  prima: {sqm:125, sqft:1345, guests:6, baths:2, sofabed:'No sofa bed',
+    blurb:'Spacious, with stylish furnishings that complement the authentic country house.',
+    features:['Spacious living room','Modern kitchen','Three large bedrooms','Two modern bathrooms']},
+  sotto: {sqm:125, sqft:1345, guests:6, baths:3, sofabed:'No sofa bed',
+    blurb:'Bright and open, blending natural materials with modern accents and views of the greenery.',
+    features:['Spacious living room','Modern kitchen','Three large bedrooms','Three modern bathrooms']},
+  sopra: {sqm:125, sqft:1345, guests:6, baths:3, sofabed:'No sofa bed',
+    blurb:'On the top floor, with original beams, high ceilings and views over the surrounding hills.',
+    features:['Spacious living room','Modern kitchen','Three large bedrooms','Three modern bathrooms']},
+  ultima: {sqm:125, sqft:1345, guests:6, baths:3, sofabed:'Optional two sofa beds for 4 children',
+    blurb:'The most spacious apartment, on the side of the manor house, with refined finishes.',
+    features:['Spacious living room','Modern kitchen','Three large bedrooms','Three modern bathrooms']},
+  city: {sqm:200, sqft:2153, sqmOver:true, guests:10, baths:3, sofabed:'Optional sofa bed for 2 children',
+    blurb:'In a 17th-century building on the first floor in the centre of Fossombrone, a 15-minute drive from the Estate.',
+    features:['Four large bedrooms with a double bed','Bedroom 3 has two single beds','Three modern bathrooms']},
+};
+const BED_NOTE_ESTATE = 'All beds at the Palazzo & Country House are king-size and can be arranged as two single beds on request.';
+const BED_NOTE_CITY   = 'The City Apartment has four king-size beds and two single beds. Note: the floor plan drawing shows Bedroom 3 as a bathroom \u2014 it is in fact a bedroom with two single beds.';
+
+// ═══════════════════════════════════════════════════════════
 //  GUESTS
 // ═══════════════════════════════════════════════════════════
 let guests = [
@@ -547,7 +609,6 @@ let guests = [
   {id:'g11', name:'Luke Chang & Kristine Nguyen',                 adults:2,kids:0,type:'couple'},
   {id:'g12', name:'Austin Oriol Farres & Joseph Petrotta',        adults:2,kids:0,type:'couple'},
   {id:'g13', name:'Richard Moulton & Jev Uzer',                   adults:2,kids:0,type:'couple'},
-  {id:'g14', name:'Ryan Curnal',                                  adults:1,kids:0,type:'single'},
   {id:'g15', name:'Lois & Gene Arthur',                           adults:2,kids:0,type:'couple'},
   {id:'g16', name:'Gabriela & Geff Meilander',                    adults:2,kids:0,type:'couple'},
   {id:'g17', name:'Martha Galvan & Alexander Duran',              adults:2,kids:0,type:'couple'},
@@ -575,25 +636,25 @@ guests.forEach((g,i)=>g.color=i%16);
 let bedAssign = {
   // ── PALAZZO ──
   'amore-b1':        ['g0'],          // Ale & Jay — Bridal Suite
-  'ridolfi-b1':      ['g19','g21'],   // Lorena · Yurybett
-  'ridolfi-b2':      ['g17'],         // Martha & Alexander
-  'ridolfi-b3':      ['g22'],         // Jennifer & Jeremy
+  'ridolfi-b1':      ['g17'],         // Martha & Alexander
+  'ridolfi-b2':      ['g22'],         // Jennifer & Jeremy
+  'ridolfi-b3':      ['g19','g21'],   // Lorena · Yurybett
   'raffaello-b1':    ['g5'],          // Tane & Riley
   'raffaello-b2':    ['g4'],          // Kevin & Bryanna
-  'raffaello-b3':    ['g8'],          // Chase & Kaitlin
+  'raffaello-b3':    ['g26'],         // Mariana
   'montefeltro-b1':  ['g1'],          // Cynthia
   'montefeltro-b2':  ['g15'],         // Lois & Gene
   'contessina-b1':   ['g23'],         // Francisco & Beatriz
-  'contessina-b2':   ['g24','g26'],   // Fabiola · Mariana
+  'contessina-b2':   ['g24'],         // Fabiola
   'michelangelo-b1': ['g16'],         // Gabriela & Geff
   'leox-b1':         ['g3'],          // Samantha & Mike
   // ── COUNTRY HOUSE ──
-  'prima-b1':        ['g7'],          // Brendan & Elizabeth
+  'prima-b1':        ['g8'],          // Chase & Kaitlin
   'prima-b2':        ['g6'],          // James & Sammi
-  'prima-b3':        ['g14'],         // Ryan
-  'sotto-b1':        ['g18'],         // Emily & Derek
+  'prima-b3':        ['g7'],          // Brendan & Elizabeth
+  'sotto-b1':        ['g25'],         // Francisco & Mae
   'sotto-b2':        ['g20'],         // Bailey
-  'sotto-b3':        ['g25'],         // Francisco & Mae
+  'sotto-b3':        ['g18'],         // Emily & Derek
   'sopra-b1':        ['g11'],         // Luke & Kristine
   'sopra-b2':        ['g13'],         // Richard & Jev
   'sopra-b3':        ['g12'],         // Austin & Joseph
@@ -601,11 +662,11 @@ let bedAssign = {
   'ultima-b2':       ['g2'],          // Matthew & Rona
   'ultima-b3':       ['g10'],         // Fernando
   // ── CITY APARTMENT ──
-  'city-b1':         ['g27'],         // Alejandra & Humberto
-  'city-b2':         ['g28'],         // Norma & Alberto
-  'city-b3':         ['g30'],         // Patricia & Paty
-  'city-b4':         ['g31'],         // Alberto & Humberto Jr.
-  'city-b5':         ['g29'],         // Judith & Jose Maria
+  'city-b1':         ['g29'],         // Judith & Jose Maria   (lower-left)
+  'city-b2':         ['g27'],         // Alejandra & Humberto   (top-left)
+  'city-b3':         ['g31'],         // Alberto & Humberto Jr. (two single beds)
+  'city-b4':         ['g28'],         // Norma & Alberto        (top-middle)
+  'city-b5':         ['g30'],         // Patricia & Paty        (top-right)
 };
 
 // Build unassigned list
@@ -677,6 +738,29 @@ function addGroupNamed(name){
 function familyOf(name){ return (POOL_GROUPS.find(grp=>grp.test(name))||POOL_GROUPS[2]).id; }
 let POOL_COLLAPSED = {};
 
+// Collapsible specs panel for an apartment card
+function specsHTML(apt){
+  const sp=APT_SPECS[apt.id];
+  if(!sp) return '';
+  const area = sp.sqmOver ? `Over ${sp.sqft.toLocaleString()} ft<sup>2</sup>` : `${sp.sqft.toLocaleString()} ft<sup>2</sup>`;
+  const areaSub = sp.sqmOver ? `over ${sp.sqm} m&sup2;` : `${sp.sqm} m&sup2;`;
+  const note = apt.sec==='city' ? BED_NOTE_CITY : BED_NOTE_ESTATE;
+  return `
+    <details class="apt-specs">
+      <summary><span>Apartment details</span><span class="sp-chev">&#8250;</span></summary>
+      <div class="sp-body">
+        <div class="sp-stats">
+          <span class="sp-stat"><b>${area}</b> <span class="sp-sub">(${areaSub})</span></span>
+          <span class="sp-stat">Sleeps <b>${sp.guests}</b></span>
+          <span class="sp-stat"><b>${sp.baths}</b> bathroom${sp.baths!==1?'s':''}</span>
+        </div>
+        <div class="sp-blurb">${sp.blurb}</div>
+        <ul class="sp-list">${sp.features.map(f=>`<li>${f}</li>`).join('')}<li>${sp.sofabed}</li></ul>
+        <div class="sp-note">${note}</div>
+      </div>
+    </details>`;
+}
+
 function aptStatus(apt) {
   const filled = apt.beds.filter(b=>bedAssign[b.id]).length;
   const total  = apt.beds.length;
@@ -735,14 +819,14 @@ const BED_COORDS = {
 
   /* ── COUNTRY HOUSE ───────────────────────────────── */
   /* Prima: top-right, middle, lower-left */
-  'prima-b1': {left:'59.8%', top:'13.0%'},
+  'prima-b1': {left:'17.7%', top:'68.3%'},
   'prima-b2': {left:'43.1%', top:'33.0%'},
-  'prima-b3': {left:'17.7%', top:'68.3%'},
+  'prima-b3': {left:'59.8%', top:'13.0%'},
 
   /* Sotto: upper-left, lower-left, right wing */
-  'sotto-b1': {left:'17.5%', top:'12.6%'},
+  'sotto-b1': {left:'84.0%', top:'61.7%'},
   'sotto-b2': {left:'17.5%', top:'64.0%'},
-  'sotto-b3': {left:'84.0%', top:'61.7%'},
+  'sotto-b3': {left:'17.5%', top:'12.6%'},
 
   /* Sopra: upper-left, upper-right, lower-left */
   'sopra-b1': {left:'36.6%', top:'17.8%'},
@@ -755,12 +839,12 @@ const BED_COORDS = {
   'ultima-b3': {left:'40.0%', top:'80.2%'},
 
   /* ── CITY APARTMENT ──────────────────────────────── */
-  /* U-shaped: 3 beds across the top, 1 in the right wing, 1 lower-left */
-  'city-b1': {left:'16.5%', top:'14.0%'},
-  'city-b2': {left:'44.0%', top:'14.0%'},
-  'city-b3': {left:'67.5%', top:'14.0%'},
-  'city-b4': {left:'77.5%', top:'37.5%'},
-  'city-b5': {left:'21.0%', top:'77.0%'},
+  /* PDF numbering: 1 lower-left, 2 top-left, 3 narrow room (two singles), 4 top-middle, 5 top-right */
+  'city-b1': {left:'21.0%', top:'77.0%'},
+  'city-b2': {left:'16.5%', top:'14.0%'},
+  'city-b3': {left:'31.0%', top:'21.5%'},
+  'city-b4': {left:'44.0%', top:'14.0%'},
+  'city-b5': {left:'67.5%', top:'14.0%'},
 };
 
 let ESTATE_FILTER='all';
@@ -918,7 +1002,8 @@ function renderContent(){
               ${overlayHTML}
             </div>
           </div>
-          <div class="fp-zoom-hint">🔍 tap to zoom · drag guests onto rooms</div>`;
+          <div class="fp-zoom-hint">🔍 tap to zoom · drag guests onto rooms</div>
+          ${specsHTML(apt)}`;
       } else {
         const bedsHTML=apt.beds.map(makeBedSlot).join('');
         card.innerHTML=`
@@ -927,7 +1012,8 @@ function renderContent(){
             </span>
             ${countHTML}
           </div>
-          <div class="beds">${bedsHTML}</div>`;
+          <div class="beds">${bedsHTML}</div>
+          ${specsHTML(apt)}`;
       }
 
       row.appendChild(card);
